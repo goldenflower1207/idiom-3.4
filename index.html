@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>成語星光塔</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 30%,#344785,transparent 42%),radial-gradient(#ffffff66 1px,transparent 1px) 0 0/43px 43px,#161939;color:#fff5cb;font:18px/1.65 system-ui;text-align:center;min-height:100vh;padding:4vh 12px}main{max-width:680px;margin:auto}article{background:#fff9e9;color:#272649;padding:clamp(18px,4vw,36px);border-radius:28px;box-shadow:0 7px #cbb999;margin:18px 0}h1,h2{line-height:1.45;margin:12px 0}h2{font-size:clamp(21px,4vw,27px)}button,input{font:inherit;border-radius:15px;padding:10px 16px;margin:6px 4px;max-width:95%}button{cursor:pointer;background:#504495;border:2px solid transparent;color:white;font-weight:bold}button:hover{border-color:#e69326}button:disabled{opacity:.45;cursor:default}input{border:2px solid #ccc4df;text-align:center}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:7px}section button{background:#eae6fc;color:#342775}small{color:#71539b;font-weight:bold}aside{color:#974017;margin:12px 0}b{color:#146754}header{letter-spacing:4px;font-weight:bold}progress{width:90%;accent-color:#ffcb64}#slots{font-size:28px;letter-spacing:8px} @media print{button,header{display:none}article{box-shadow:none;border:4px double}}
+</style>
+<main><header>✦　成語星光塔　✦</header><article id="box"></article></main>
+<script>
+const words='井然有序 天旋地轉 心浮氣躁 永垂不朽 大同小異 白頭偕老 步履維艱 如膠似漆 有驚無險 行將就木'.split(' ')
+const data=[
+[0,'貓頭鷹把書依編號排好，每一本都在自己的位置。書架上＿＿。','注意書本的排列方式。','有條理、有秩序。',4,2],
+[1,'小狐跳下轉盤，覺得地板和天花板都在轉，一陣＿＿。','想想轉圈後的感覺。','形容頭暈眼花，彷彿天地都在轉動。',6,8],
+[2,'門還沒開，小狐就急得跺腳，連謎題都沒看完就亂按。他顯得＿＿。','他能靜下心來嗎？','心情浮動，急躁又沒耐心。',0,1],
+[4,'兩張地圖的路線完全一樣，只有塔頂的旗子顏色不同。這兩張圖＿＿。','比較相同和不同的地方，哪一種比較多？','大部分相同，只有小地方不同。',7,0],
+[3,'英雄守護村莊的事蹟，世世代代都有人傳頌。','第一個字表示永遠。','偉大的事蹟或精神永遠流傳。'],
+[5,'婚禮上，大家祝福新人恩愛相守，直到頭髮都白了。','從「白」開始，最後是「老」。','用來祝福夫妻相伴到老。'],
+[6,'雪深及膝，小狐每走一步都很吃力。','第一個字是「步」，「履」讀作ㄌㄩˇ。','形容走路十分困難。'],
+[7,'這對新婚夫妻感情親密，總是形影不離。','「如」和「似」分別放在第一、第三格。','用膠和漆黏得緊來比喻感情親密。'],
+[8,'吊橋突然晃了一下，大家嚇了一跳，最後全員平安過橋。說這趟旅程「有驚無險」合適嗎？','先看過程，再看結果。','雖然受到驚嚇，最後平安無事。',true],
+[9,'老樹精說「我雖然年紀大，卻健康有活力。」小狐只憑年齡就說他「行將就木」，合適嗎？','年紀大就一定快走到生命盡頭嗎？','這個詞指年老、生命將盡，不能只看年齡就這樣說。',false],
+[4,'一張畫的是海底魚群，另一張畫的是沙漠駱駝，內容完全不同。說兩幅畫的內容「大同小異」合適嗎？','想一想「大同」的意思。','要有大部分相同的地方才能這樣說。',false],
+[0,'精靈依號碼排隊，一個接一個上樓。說隊伍「井然有序」合適嗎？','觀察大家有沒有照順序行動。','依序排隊，正是有秩序的表現。',true],
+[1,'小狐轉了十圈，頭暈得連牆壁都像在轉，真是「心浮氣躁」。','是身體暈眩，還是心裡不耐煩？','牆壁彷彿在轉，寫的是暈眩的感覺。',6,0],
+[2,'小狐等得不耐煩，對同伴大吼大叫，顯得「步履維艱」。','他遇到的困難和走路有關嗎？','等不及又發脾氣，顯示他很急躁。',1,8],
+[6,'石梯又陡又滑，大家每一步都走得很辛苦，真是「大同小異」。','找出描述腳步的詞。','「步履」指腳步，「艱」表示困難。',2,7],
+[3,'村民立碑紀念救了全村的守塔人，願他的奉獻精神「白頭偕老」。','石碑是要讓後人記得什麼？','立碑是希望守塔人的精神永遠流傳。',9,8],
+[5,'哪一句最適合寫在新人的賀卡上？','找出祝福兩個人一起變老的線索。','「偕」有一起的意思。','祝你們攜手走過一生，白頭偕老！','祝你們整理好行李，白頭偕老！','祝你們順利抵達旅館，白頭偕老！'],
+[7,'日記寫著「他們如膠似漆。」哪一件事最能支持這句話？','找出感情親密的證據。','主動想和對方在一起，最能表現感情親密。','夫妻倆連散步、買菜都喜歡手牽手一起去。','兩人買了同一款外套，卻從沒見過面。','兩人被安排坐在隔壁，彼此從不交談。'],
+[9,'故事裡，老守塔人說「我已行將就木，想把最後的心願告訴你。」他想表達什麼？','留意「最後的心願」。','這是年老、生命將盡的沉重說法，不宜拿來取笑長輩。','自己年事已高，生命快到盡頭了。','自己要去森林找一塊木頭。','自己準備退休，正要展開環島旅行。'],
+[8,'小狐帶著最後一盞燈走向塔頂。哪個結局最符合「有驚無險」？','要有令人擔心的過程，也要平安收尾。','差點失去燈是「驚」，燈安然無恙是「無險」。','一陣風差點吹落燈，小狐及時接住，順利點亮塔頂。','一路風平浪靜，小狐輕鬆點亮塔頂。','燈被風吹落摔碎，塔頂仍然一片黑暗。']]
+const rooms=['📚 月光書庫｜選詞填空','❄️ 冰晶階梯｜依序點字，拼出成語','🌉 迷霧吊橋｜判斷用法','🪶 羽毛筆工坊｜換掉「」中的錯詞','🔭 塔頂觀星臺｜讀懂線索']
+let i,score,miss,player,choices,seq,review
+function home(){box.innerHTML='<div style="font-size:64px">🦊 🏰 🌙</div><h1>點亮五盞星燈</h1>一陣風把星光塔的燈吹熄了！<br>跟著小狐破解五層樓的成語謎題，<br>讓迷路的星星找到回家的路。<p><small>每層 4 題・答錯有提示・不限時間</small></p><input id="nick" placeholder="輸入暱稱（可略過）" maxlength="12"><br><button onclick="start()">出發探險 →</button>'}
+function start(){player=nick.value.trim()||'星光探險家';i=score=0;review=new Set;show()}
+function shuffle(a){for(let j=a.length-1;j;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+function show(){miss=false;let [w,q,h,e,...opts]=data[i],r=i>>2
+choices=r===1?shuffle([...words[w]]):r===2?['合適','不合適']:shuffle(r===4?opts:[w,...opts].map(n=>words[n]))
+if(r===1&&choices.join('')===words[w])choices.reverse()
+box.innerHTML='<div>'+'🌟'.repeat(r)+'🌑'.repeat(5-r)+'</div><progress max=20 value='+i+'></progress><br><small>第 '+(r+1)+' 關　·　第 '+(i%4+1)+' / 4 題</small><h3>'+rooms[r]+'</h3><h2>'+q+'</h2>'+(r===1?'<div id="slots"></div>':'')+'<section>'+choices.map((v,j)=>'<button onclick="pick('+j+',this)">'+v+'</button>').join('')+'</section>'+(r===1?'<button onclick="clearTiles()">重新排字</button>':'')+'<aside aria-live="polite" id="msg"></aside>'
+if(r===1)clearTiles()}
+function clearTiles(){seq='';slots.textContent='□□□□';document.querySelectorAll('section button').forEach(b=>b.disabled=false)}
+function pick(j,btn){let [w,q,h,e,a]=data[i],r=i>>2,v=choices[j]
+if(r===1){seq+=v;btn.disabled=true;slots.textContent=seq+'□'.repeat(4-seq.length);if(seq.length<4)return;v=seq}
+if(v!==(r===2?(a?'合適':'不合適'):r===4?a:words[w])){miss=true;review.add(words[w]);if(r===1)clearTiles();else btn.disabled=true;msg.textContent='💡 '+h+' 再試一次！';return}
+if(!miss)score++
+box.querySelectorAll('button').forEach(b=>b.disabled=true)
+msg.innerHTML='<b>答對了！'+words[w]+'　'+e+'</b><br>'+(i%4===3?'🌟 第 '+(r+1)+' 盞星燈亮了！<br>':'')+'<button onclick="advance()">'+(i===19?'領取證書':i%4===3?'前往下一層':'下一題')+' →</button>'}
+function advance(){if(++i<20)return show()
+box.innerHTML='🌟 🌟 🌟 🌟 🌟<h1>星光塔結業證書</h1><h2 id="who"></h2>你點亮了五盞燈，星星都回家了！<p>完成 5 關共 20 題｜第一次就答對 '+score+' 題</p><small>'+new Date().toLocaleDateString('zh-TW')+'</small><br><button onclick="print()">列印證書</button><button onclick="home()">再玩一次</button>'+(review.size?'<details><summary>複習挑戰過的成語</summary>'+Array.from(review,w=>'<p>'+w+'｜'+data.find(t=>words[t[0]]===w)[3]+'</p>').join('')+'</details>':'');who.textContent=player}
+home()
+</script></html>
